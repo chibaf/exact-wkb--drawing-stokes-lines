@@ -1,0 +1,106 @@
+Matnematica →9 iz va a
+（＊ストークス曲線描画プログラム*）
+walk[xn_, xnn_] := Module[{xnext, qvalo, qval1, ue, ve, phi0, phi1, zl},
+qval0 = potential /. x -> xnn;
+phi0 = Arg [qval0] / 2;
+ue = E (-I phi0) ;
+If [Re [ue Conjugate [xnn - xn]] ‹ 0, ue = -ue] ;
+z1 = xnn + (h ue) / 2;
+qval1 = potential /. x -> z1;
+phi1 = Arg [qval1] / 2;
+ve = E (-I phi1);
+If [Re[ve Conjugate[ue]] ‹ 0, ve = -vel;
+xnext = xnn + h ve;
+{xnn, xnext)
+J;
+stop[t_] := Module[{ro, jjJ,
+ro = 1;
+Jj = -1;
+Do [
+If [Abs [t - tp[[j]][[1]]] < h,
+I0 = 0;
+jj = j
+If [Abs [Re[t]] › 3/2 bound || Abs [Im[t]] > 3/2 bound, ro = 0];
+(j, 1, ntp}
+Do L
+If [Abs [t - singpt [[j]]] ‹ h,
+ro = 0;
+Jj = j
+{j, 1, nsingpt}
+If [ro = 0, {0, jj}, {1, -1}]
+J;
+231
+reim [z_] := {Re[z], Im[z]};
+AppendTo [Attributes [reim], Listable];
+（1）変わり点：Qの雰点または1位の極
+特異点：Qの2位以上の極
+変わり点・特異点ともに有限個のみ取り扱う
+（ii）多価関数は対象外
+（立ュ）無限造に変わり点がある場合は変換1/メーtなどで無限以外に移す
+（ュm）大きなパラメータ etaは正の実数を想定、複素数にしたいときは口を定数倍する
+-===*）
+（*（1）計算および描画の限界を与えるパラメータ boundを入力＊）
+bound = 6
+（*（2）ルンゲ・クッタ法の刻み幅を与えるパラメータを入力 *）
+h=0.005
+（*（3）Qの具体形をxの関数として入力（xは大域変数として用いる）*）
+potential = x (x + 2) / ((x + 1) 2 (x - 1) (x - 3) 2)
+（*（4）変わり点とその位数の組全体のリストを入力＊）
+tp=（10,1， ｛-2,15， ｛1，-155
+（*（5）特異点のリストを入力*）
+singpt = (3, -1}
+（*（6） 以下のコードの集まりを1つのセルにまとめて実行するとストークス曲線が出力され
+ntp = Length [tp] ;
+usingpt = Length[singpt];
+initialo = NI
+Table|
+Arg[limit[potential / (x - tp[[k]][[1]]) tp[[k]][[2]],
+x> tp[[k]][[1]]]], (k, 1, ntp}
+initialdirections = Tablel
+Table[
+252
+1球ヘ「ークム曲麻を抽ーイヒユータフロクフム
+(-initialo[[k]] + 2 j Pi) / (tp[[k]][[2]] + 2),
+{j, 0, tp[[k]][[2]] + 1}
+٠ ل
+{k, 1, ntp)
+reinturn = Point /@ Table[reim [tp[[j]][[1]]], {j, 1, ntp}];
+reimsing = Point /@ Table[reim[singpt[[j]]], ‹j, 1, nsingpt}];
+Do L
+st [k, j] = 1
+tp[[k]][[1]] ,
+tp[[k]][[1]] + 1.1 hE (I initialdirections [[k]][[j]])
+(k, 1, ntp],
+{j, 1, tp[[k]][[2]] + 2}
+J;
+Do [
+comp = st [1, k] ;
+segm1 = comp;
+stopyn = 1;
+While [stopyn == 1,
+segm20 = {segm1[[2]], walk[segm1[[1]], segm1[[2]]][[2]]};
+segm1 = segm20;
+stopinfoll, k] = stop[segm20[ [2]]];
+stopyn = stopinfo[], k][[1]];
+AppendTo [comp, segm20 [ [2]]];
+J;
+stokesline 1, k] = comp,
+{1, 1, ntps,
+{k, 1, tp[[1]] [[2]] + 2}
+J;
+Do [
+stokes [l, k] = reim[stokesline[l, k]],
+{1, 1, ntp),
+{k, 1, tp[[1]] [ [2]] + 2}
+Show [
+Graphics [{PointSize [0.03], reimturn}] , Graphics [{PointSize [0.02], reimsing}],
+Graphics [{
+Thickness [0. 01],
+Tablel
+Line [stokes [j, k]], {j, 1, ntps,
+{k, 1, tp[[j]][ [2]] + 2}
+J
+PlotRange -> {{-bound, bound}, {-bound, bound}},
+Axes > False,
+AspectRatio -> Automatic
+J
