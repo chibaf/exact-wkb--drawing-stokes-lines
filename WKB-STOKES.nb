@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[     24141,        562]
-NotebookOptionsPosition[     23791,        548]
-NotebookOutlinePosition[     24181,        564]
-CellTagsIndexPosition[     24138,        561]
+NotebookDataLength[     24840,        573]
+NotebookOptionsPosition[     24490,        559]
+NotebookOutlinePosition[     24880,        575]
+CellTagsIndexPosition[     24837,        572]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -35,8 +35,8 @@ Cell[BoxData[
      RowBox[{
       RowBox[{"{", 
        RowBox[{
-       "xnext", ",", "qvalo", ",", "qval1", ",", "ue", ",", "ve", ",", "phi0",
-         ",", "phi1", ",", "zl"}], "}"}], ",", 
+       "xnext", ",", "qval0", ",", "qval1", ",", "ue", ",", "ve", ",", "phi0",
+         ",", "phi1", ",", "z1"}], "}"}], ",", 
       RowBox[{
        RowBox[{"qval0", "=", 
         RowBox[{"potential", "/.", " ", 
@@ -57,8 +57,8 @@ Cell[BoxData[
           RowBox[{"Re", "[", 
            RowBox[{"ue", " ", 
             RowBox[{"Conjugate", "[", 
-             RowBox[{"xnn", "-", "xn"}], "]"}]}], "]"}], " ", "\:2039", " ", 
-          "0"}], ",", 
+             RowBox[{"xnn", "-", "xn"}], "]"}]}], "]"}], " ", "<", " ", "0"}],
+          ",", 
          RowBox[{"ue", "=", 
           RowBox[{"-", "ue"}]}]}], "]"}], ";", "\[IndentingNewLine]", 
        RowBox[{"z1", "=", 
@@ -75,7 +75,7 @@ Cell[BoxData[
          RowBox[{"Arg", "[", "qval1", "]"}], "/", "2"}]}], ";", 
        "\[IndentingNewLine]", 
        RowBox[{"ve", "=", 
-        RowBox[{"E", " ", 
+        RowBox[{"E", " ", "^", 
          RowBox[{"(", 
           RowBox[{
            RowBox[{"-", "I"}], " ", "phi1"}], ")"}]}]}], ";", 
@@ -85,8 +85,8 @@ Cell[BoxData[
          RowBox[{
           RowBox[{"Re", "[", 
            RowBox[{"ve", " ", 
-            RowBox[{"Conjugate", "[", "ue", "]"}]}], "]"}], " ", "\:2039", " ",
-           "0"}], ",", 
+            RowBox[{"Conjugate", "[", "ue", "]"}]}], "]"}], " ", "<", " ", 
+          "0"}], ",", 
          RowBox[{
           RowBox[{"ve", "=", 
            RowBox[{"-", "vel"}]}], ";", "\[IndentingNewLine]", 
@@ -100,86 +100,91 @@ Cell[BoxData[
         RowBox[{"Module", "[", 
          RowBox[{
           RowBox[{"{", 
-           RowBox[{"ro", ",", "jjJ", ",", 
-            RowBox[{"ro", "=", "1"}]}], "}"}], ";", "\[IndentingNewLine]", 
-          RowBox[{"jj", "=", 
-           RowBox[{"-", "1"}]}], ";", "\[IndentingNewLine]", 
-          RowBox[{"Do", "[", 
-           RowBox[{"If", "[", 
+           RowBox[{"ro", ",", "jj"}], "}"}], ",", "\[IndentingNewLine]", 
+          RowBox[{
+           RowBox[{"ro", "=", "1"}], ";", "\[IndentingNewLine]", 
+           RowBox[{"jj", "=", 
+            RowBox[{"-", "1"}]}], ";", "\[IndentingNewLine]", 
+           RowBox[{"Do", "[", 
             RowBox[{
-             RowBox[{
-              RowBox[{"Abs", "[", 
-               RowBox[{"t", "-", 
-                RowBox[{
-                 RowBox[{"tp", "[", 
-                  RowBox[{"[", "j", "]"}], "]"}], "[", 
-                 RowBox[{"[", "1", "]"}], "]"}]}], "]"}], "<", "h"}], ",", 
-             RowBox[{
-              RowBox[{"I0", "=", "0"}], ";", "\[IndentingNewLine]", 
-              RowBox[{"jj", "=", 
-               RowBox[{"j", " ", 
-                RowBox[{"If", "[", 
-                 RowBox[{
+             RowBox[{"If", "[", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"Abs", "[", 
+                 RowBox[{"t", "-", 
                   RowBox[{
+                   RowBox[{"tp", "[", 
+                    RowBox[{"[", "j", "]"}], "]"}], "[", 
+                   RowBox[{"[", "1", "]"}], "]"}]}], "]"}], "<", "h"}], ",", 
+               RowBox[{
+                RowBox[{"I0", "=", "0"}], ";", "\[IndentingNewLine]", 
+                RowBox[{"jj", "=", 
+                 RowBox[{"j", " ", 
+                  RowBox[{"If", "[", 
                    RowBox[{
+                    RowBox[{
+                    RowBox[{
                     RowBox[{"Abs", "[", 
-                    RowBox[{"Re", "[", "t", "]"}], "]"}], " ", "\:203a", " ", 
-                    
-                    RowBox[{"3", "/", "2"}], " ", "bound"}], "||", 
-                   RowBox[{
+                    RowBox[{"Re", "[", "t", "]"}], "]"}], " ", ">", " ", 
+                    RowBox[{
+                    RowBox[{"3", "/", "2"}], " ", "bound"}]}], "||", 
+                    RowBox[{
                     RowBox[{"Abs", "[", 
                     RowBox[{"Im", "[", "t", "]"}], "]"}], ">", 
                     RowBox[{
                     RowBox[{"3", "/", "2"}], " ", "bound"}]}]}], ",", 
-                  RowBox[{"ro", "=", "0"}]}], "]"}]}]}], ";", 
-              "\[IndentingNewLine]", 
+                    RowBox[{"ro", "=", "0"}]}], "]"}]}]}], ";", 
+                "\[IndentingNewLine]", 
+                RowBox[{"{", 
+                 RowBox[{"j", ",", "1", ",", "ntp"}], "}"}]}]}], 
+              "\[IndentingNewLine]", "]"}], ";", "\n", 
+             RowBox[{"Do", " ", "[", "\n", 
               RowBox[{
+               RowBox[{"If", "[", 
+                RowBox[{
+                 RowBox[{
+                  RowBox[{"Abs", "[", 
+                   RowBox[{"t", "-", 
+                    RowBox[{"singpt", "[", 
+                    RowBox[{"[", "j", "]"}], "]"}]}], "]"}], " ", "<", " ", 
+                  "h"}], ",", "\[IndentingNewLine]", 
+                 RowBox[{
+                  RowBox[{"ro", "=", "0"}], ";", "\[IndentingNewLine]", 
+                  RowBox[{"jj", "=", "j"}]}]}], " ", "\[IndentingNewLine]", 
+                "]"}], ",", "\[IndentingNewLine]", 
                RowBox[{"{", 
-                RowBox[{"j", ",", "1", ",", "ntp"}], "}"}], "\n", 
-               RowBox[{"Do", " ", "[", "\n", 
+                RowBox[{"j", ",", "1", ",", "npt"}], "}"}]}], " ", 
+              "\[IndentingNewLine]", "]"}], ";", "\[IndentingNewLine]", 
+             RowBox[{"Do", "[", "\[IndentingNewLine]", 
+              RowBox[{
+               RowBox[{
                 RowBox[{"If", "[", 
                  RowBox[{
-                  RowBox[{
-                   RowBox[{"Abs", "[", 
-                    RowBox[{"t", "-", 
-                    RowBox[{"singpt", "[", 
-                    RowBox[{"[", "j", "]"}], "]"}]}], "]"}], " ", "\:2039", " ",
-                    "h"}], ",", 
-                  RowBox[{
-                   RowBox[{"ro", "=", "0"}], ";", "\[IndentingNewLine]", 
-                   RowBox[{"jj", "=", "j"}]}], " ", ",", 
-                  RowBox[{
-                   RowBox[{"{", 
-                    RowBox[{"j", ",", "1", ",", "nsingpt"}], "}"}], " ", ";", 
-                   
-                   RowBox[{
-                    RowBox[{"If", "[", 
-                    RowBox[{
-                    RowBox[{"ro", "=", "0"}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"0", ",", "jj"}], "}"}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"1", ",", 
+                  RowBox[{"ro", "=", "0"}], ",", 
+                  RowBox[{"{", 
+                   RowBox[{"0", ",", "jj"}], "}"}], ",", 
+                  RowBox[{"{", 
+                   RowBox[{"1", ",", 
                     RowBox[{"-", "1"}]}], "}"}]}], "]"}], " ", "J"}], ";", 
-                   "\[IndentingNewLine]", 
+               "\[IndentingNewLine]", 
+               RowBox[{
+                RowBox[{"231", " ", 
+                 RowBox[{"reim", "[", "z_", "]"}]}], ":=", 
+                RowBox[{"{", 
+                 RowBox[{
+                  RowBox[{"Re", "[", "z", "]"}], ",", 
+                  RowBox[{"Im", "[", "z", "]"}]}], "}"}]}], ";", 
+               "\[IndentingNewLine]", 
+               RowBox[{"AppendTo", "[", 
+                RowBox[{
+                 RowBox[{"Attributes", "[", "reim", "]"}], ",", "Listable"}], 
+                "]"}], ";"}], "\[IndentingNewLine]", 
+              RowBox[{"(*", 
+               RowBox[{
+                RowBox[{
+                 RowBox[{
+                  RowBox[{
                    RowBox[{
-                    RowBox[{"231", " ", 
-                    RowBox[{"reim", "[", "z_", "]"}]}], ":=", 
-                    RowBox[{"{", 
-                    RowBox[{
-                    RowBox[{"Re", "[", "z", "]"}], ",", 
-                    RowBox[{"Im", "[", "z", "]"}]}], "}"}]}], ";", 
-                   "\[IndentingNewLine]", 
-                   RowBox[{"AppendTo", "[", 
-                    RowBox[{
-                    RowBox[{"Attributes", "[", "reim", "]"}], ",", 
-                    "Listable"}], "]"}], ";"}], "\[IndentingNewLine]", 
-                  RowBox[{"(*", 
-                   RowBox[{
-                    RowBox[{
-                    RowBox[{
-                    RowBox[{
-                    RowBox[{
                     RowBox[{
                     RowBox[{
                     RowBox[{
@@ -460,9 +465,9 @@ Cell[BoxData[
                     RowBox[{"[", "2", "]"}], "]"}]}], "]"}], ";", "\n", "J", ";",
                      "\n", 
                     RowBox[{"stokesline", " ", "1"}]}], ",", "k"}], "]"}], "=",
-                     "comp"}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"1", ",", "1", ",", "ntps", ",", 
+                    "comp"}], ",", 
+                  RowBox[{"{", 
+                   RowBox[{"1", ",", "1", ",", "ntps", ",", 
                     RowBox[{
                     RowBox[{
                     RowBox[{"{", 
@@ -483,28 +488,28 @@ Cell[BoxData[
                     RowBox[{"l", ",", "k"}], "]"}], "]"}]}], ",", 
                     RowBox[{"{", 
                     RowBox[{"1", ",", "1", ",", "ntp"}]}]}]}]}]}]}]}], ")"}], 
-                    ",", 
-                    RowBox[{
-                    RowBox[{"{", 
-                    RowBox[{"k", ",", "1", ",", 
-                    RowBox[{
+                ",", 
+                RowBox[{
+                 RowBox[{"{", 
+                  RowBox[{"k", ",", "1", ",", 
+                   RowBox[{
                     RowBox[{
                     RowBox[{"tp", "[", 
                     RowBox[{"[", "1", "]"}], "]"}], "[", 
                     RowBox[{"[", "2", "]"}], "]"}], "+", "2"}]}], "}"}], "\n", 
-                    RowBox[{"Show", "[", 
-                    RowBox[{
-                    RowBox[{"Graphics", "[", 
+                 RowBox[{"Show", "[", 
+                  RowBox[{
+                   RowBox[{"Graphics", "[", 
                     RowBox[{"{", 
                     RowBox[{
                     RowBox[{"PointSize", "[", "0.03", "]"}], ",", 
                     "reimturn"}], "}"}], "]"}], ",", 
-                    RowBox[{"Graphics", "[", 
+                   RowBox[{"Graphics", "[", 
                     RowBox[{"{", 
                     RowBox[{
                     RowBox[{"PointSize", "[", "0.02", "]"}], ",", 
                     "reimsing"}], "}"}], "]"}], ",", 
-                    RowBox[{"Graphics", "[", 
+                   RowBox[{"Graphics", "[", 
                     RowBox[{"{", 
                     RowBox[{
                     RowBox[{"Thickness", "[", 
@@ -538,12 +543,18 @@ Cell[BoxData[
                     RowBox[{"AspectRatio", "->", 
                     RowBox[{"Automatic", " ", "J"}]}]}], 
                     "\[IndentingNewLine]"}]}]}]}]}]}]}]}], 
-                   "*)"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]], "Input",
+               "*)"}]}]}]}]}]}]}]}]}]}]}]}]}]}]], "Input",
  CellChangeTimes->{{4.005310412326908*^9, 4.0053104326024923`*^9}, {
   4.0053298917921753`*^9, 4.005329989395686*^9}, {4.0053300516419277`*^9, 
   4.005330077989359*^9}, {4.005330111725511*^9, 4.0053301282554893`*^9}, {
-  4.005330169572197*^9, 
-  4.005330215460268*^9}},ExpressionUUID->"1ade54a4-11a8-4a70-a57f-\
+  4.005330169572197*^9, 4.005330215460268*^9}, {4.005474860218561*^9, 
+  4.005474878961033*^9}, {4.005474932190475*^9, 4.0054749371347523`*^9}, {
+  4.0054749858471537`*^9, 4.005475009784425*^9}, {4.005475046929098*^9, 
+  4.0054750483057213`*^9}, {4.005475080113309*^9, 4.0054751057309027`*^9}, {
+  4.005475161650391*^9, 4.005475164081809*^9}, {4.0054752347916393`*^9, 
+  4.005475239267036*^9}, {4.005475307157975*^9, 4.0054753479668007`*^9}, {
+  4.005475381344418*^9, 4.0054753965479927`*^9}, {4.00547545291973*^9, 
+  4.0054754616060123`*^9}},ExpressionUUID->"1ade54a4-11a8-4a70-a57f-\
 17daeef98b93"]
 },
 WindowSize->{808, 745},
@@ -563,7 +574,7 @@ CellTagsIndex->{}
 *)
 (*NotebookFileOutline
 Notebook[{
-Cell[554, 20, 23233, 526, 1468, "Input",ExpressionUUID->"1ade54a4-11a8-4a70-a57f-17daeef98b93"]
+Cell[554, 20, 23932, 537, 1609, "Input",ExpressionUUID->"1ade54a4-11a8-4a70-a57f-17daeef98b93"]
 }
 ]
 *)
